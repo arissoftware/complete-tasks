@@ -13,14 +13,16 @@ export class AppError extends Error {
     this.status = status;
     this.code = code;
     this.details = details;
+
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 
 export function badRequest(message: string, details?: unknown): AppError {
-  return new AppError(400, "BAD_REQUEST", message, details ? details : null);
+  return new AppError(400, "BAD_REQUEST", message, details);
 }
 
-export function unauthorized(message = "Authorization required"): AppError {
+export function unauthorized(message = "Authentication required"): AppError {
   return new AppError(401, "UNAUTHORIZED", message);
 }
 
